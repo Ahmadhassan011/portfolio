@@ -1,9 +1,6 @@
 <div align="center">
   <h1>Portfolio</h1>
   <p>
-    <a href="https://github.com/Ahmadhassan011/portfolio/actions">
-      <img src="https://img.shields.io/github/actions/workflow/status/Ahmadhassan011/portfolio/ci.yml?style=flat-square" alt="Build">
-    </a>
     <img src="https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js" alt="Next.js 16">
     <img src="https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript" alt="TypeScript">
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License">

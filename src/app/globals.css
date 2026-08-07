@@ -36,9 +36,6 @@
   --font-body: "Inter", sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
 
 body {
   background-color: var(--bg);
@@ -54,6 +51,13 @@ body {
 #skills i:hover {
   color: var(--orange);
   transform: scale(1.1);
+}
+
+.hero-img {
+  mix-blend-mode: screen;
+}
+[data-theme="light"] .hero-img {
+  mix-blend-mode: multiply;
 }
 
 *::selection {
