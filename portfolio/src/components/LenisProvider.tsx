@@ -13,6 +13,9 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
     const instance = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -23,33 +26,36 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
       touchMultiplier: 1.5,
     });
 
-    setLenis(instance);
+    let rafId = 0;
 
     function raf(time: number) {
       instance.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame((time) => {
+      setLenis(instance);
+      raf(time);
+    });
 
     function handleAnchorClick(e: MouseEvent) {
-      const target = e.currentTarget as HTMLAnchorElement;
-      if (!target.hash || !target.hash.startsWith("#")) return;
-      const el = document.querySelector(target.hash);
+      if (e.defaultPrevented) return;
+      const anchor = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const hash = anchor.getAttribute("href");
+      if (!hash || hash === "#") return;
+      const el = document.querySelector(hash);
       if (!el) return;
       e.preventDefault();
-      instance.scrollTo(el as HTMLElement, { offset: -80 });
+      instance.scrollTo(el as HTMLElement, { offset: -80, duration: 1.1 });
     }
 
-    document.querySelectorAll('a[href^="#"]').forEach((a) =>
-      a.addEventListener("click", handleAnchorClick as EventListener)
-    );
+    document.addEventListener("click", handleAnchorClick);
 
     return () => {
+      cancelAnimationFrame(rafId);
+      document.removeEventListener("click", handleAnchorClick);
       instance.destroy();
-      document.querySelectorAll('a[href^="#"]').forEach((a) =>
-        a.removeEventListener("click", handleAnchorClick as EventListener)
-      );
     };
   }, []);
 

@@ -12,7 +12,7 @@ Personal portfolio of **Ahmad Hassan** — CS student, ML engineer, and full-sta
 
 ## Author
 
-**Ahmad Hassan** — [ahmadhassan6531@gmail.com](mailto:ahmadhassan6531@gmail.com)
+**Ahmad Hassan**
 
 - [LinkedIn](https://www.linkedin.com/in/ahmad-h01)
 - [GitHub](https://github.com/Ahmadhassan011)

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import SplitText from "./SplitText";
 
 interface SkillItem {
   icon: string;
@@ -79,66 +79,43 @@ const skillGroups: SkillGroup[] = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const groupVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.25, 0.4, 0.25, 1] as const },
-  },
-};
-
 export default function Skills() {
   return (
-    <section id="skills" className="py-28 bg-[var(--bg-skills)] text-center">
-      <div className="max-w-5xl mx-auto px-6">
-        <Reveal>
-          <h2 className="text-3xl font-bold mb-4 text-[var(--text-primary)]">
-            Technical Skills
+    <section id="skills" className="py-24 sm:py-[140px]">
+      <div className="max-w-[var(--wrap)] mx-auto px-6">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6 mb-14">
+          <h2 className="font-display text-[clamp(2.25rem,1.4rem+3vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-[var(--text)]">
+            <SplitText>Skills</SplitText>
           </h2>
-          <p className="text-[var(--text-secondary)] text-sm max-w-xl mx-auto mb-16">
-            Technologies and tools I work with across the full stack and machine learning
-          </p>
         </Reveal>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 text-left"
-        >
-          {skillGroups.map((group) => (
-            <motion.div
-              key={group.category}
-              variants={groupVariants}
-              className="bg-[var(--bg-secondary)]/50 border border-[var(--border)] rounded-xl p-6"
-            >
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--orange)] mb-4">
-                {group.category}
-              </h3>
-              <div className="flex flex-wrap items-center gap-5">
-                {group.items.map((skill, i) => (
-                  <span
-                    key={i}
-                    title={skill.name}
-                    className="flex items-center justify-center w-8 h-8"
-                  >
-                    <i className={`${skill.icon} text-2xl`} />
-                  </span>
-                ))}
-              </div>
-            </motion.div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {skillGroups.map((group, index) => (
+            <Reveal key={group.category} delay={index * 0.06} className="flex">
+              <article className="flex flex-col gap-4 w-full p-[26px] border border-[var(--border)] rounded-[24px] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[var(--shadow)]">
+                <h3 className="text-[var(--accent)] text-[1.1875rem] font-semibold leading-[1.2] tracking-[-0.016em]">
+                  {group.category}
+                </h3>
+                <ul className="grid grid-cols-3 gap-2.5 m-0 p-0 list-none">
+                  {group.items.map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex flex-col items-center justify-center gap-2 pt-3.5 px-1.5 pb-3 rounded-[16px] bg-[var(--bg)] text-center transition-all duration-200 hover:bg-[var(--tint)] hover:-translate-y-0.5"
+                    >
+                      <i
+                        className={`${item.icon} text-[2rem] leading-none text-[var(--text)]`}
+                        aria-hidden="true"
+                      />
+                      <span className="text-[var(--text-2)] text-[0.8125rem] font-medium leading-[1.25]">
+                        {item.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 
 interface RevealProps {
@@ -17,13 +17,18 @@ export default function Reveal({
   direction = "up",
 }: RevealProps) {
   const ref = useRef(null);
+  const prefersReduced = useReducedMotion();
 
   const directionMap = {
-    up: { y: 60 },
-    down: { y: -60 },
-    left: { x: 60 },
-    right: { x: -60 },
+    up: { y: 28 },
+    down: { y: -28 },
+    left: { x: 28 },
+    right: { x: -28 },
   };
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
@@ -37,12 +42,12 @@ export default function Reveal({
         x: 0,
         y: 0,
         transition: {
-          duration: 0.7,
+          duration: 0.9,
           delay,
-          ease: [0.25, 0.4, 0.25, 1] as const,
+          ease: [0.2, 0.7, 0.2, 1] as const,
         },
       }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, amount: 0.12 }}
       className={className}
     >
       {children}

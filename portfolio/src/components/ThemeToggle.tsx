@@ -9,7 +9,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="relative w-9 h-9 flex items-center justify-center rounded-lg border border-[var(--border)] hover:border-[var(--orange)] transition-colors group"
+      className="relative w-10 h-10 shrink-0 flex items-center justify-center rounded-full border border-[var(--border)] hover:border-[var(--accent)] transition-colors group"
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >
       <motion.span

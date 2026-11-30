@@ -1,113 +1,132 @@
 "use client";
 
 import Reveal from "./Reveal";
+import SplitText from "./SplitText";
+
+const focusItems = [
+  {
+    title: "Real-world projects",
+    description: "Deepening my understanding by building things that matter.",
+  },
+  {
+    title: "Collaboration",
+    description: "Working in environments where ideas are shared and tested together.",
+  },
+  {
+    title: "Continuous learning",
+    description: "Staying curious and growing with every project and challenge.",
+  },
+];
+
+const tickets = [
+  {
+    heading: "Education",
+    items: [
+      {
+        title: "BS Computer Science",
+        place: "Namal University, Mianwali",
+        period: "2023 – 2027",
+      },
+      {
+        title: "FSc Pre-Engineering",
+        place: "Daanish Higher Secondary School, Hasilpur",
+        period: "2021 – 2023",
+      },
+    ],
+  },
+  {
+    heading: "Experience",
+    items: [
+      {
+        title: "Systems and Code Lead",
+        place: "Open Source Society, Namal",
+        period: "Aug 2025 – Present",
+      },
+      {
+        title: "Developer",
+        place: "AWS Cloud Club Namal",
+        period: "Dec 2026 – Present",
+      },
+    ],
+  },
+];
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="py-28 border-t border-[var(--border)] relative"
-    >
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--orange)]/3 rounded-full blur-[80px]" />
-      </div>
+    <section id="about" className="py-24 sm:py-[140px]">
+      <div className="max-w-[var(--wrap)] mx-auto px-6">
+        <Reveal className="mb-16">
+          <p className="mb-6 text-[var(--accent)] text-[1.0625rem] font-semibold">
+            About me
+          </p>
+          <h2 className="font-display text-[clamp(2.25rem,1.4rem+3vw,4rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-[var(--text)]">
+            <SplitText>
+              Specializing in{" "}
+              <span className="text-[var(--accent)]">ML &amp; Intelligent Systems</span>
+            </SplitText>
+          </h2>
+        </Reveal>
 
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-5 gap-16 items-start">
-          <Reveal direction="left" className="md:col-span-2">
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-[var(--orange)]/30 to-transparent rounded-2xl blur opacity-50 group-hover:opacity-75 transition duration-500" />
-              <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-[var(--bg-card)] border border-[var(--border)]">
-                <img
-                  src="/ahmadhassan.jpg"
-                  alt="Ahmad Hassan"
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-                />
-              </div>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-14 lg:gap-[72px] items-start">
+          <Reveal>
+            <p className="max-w-[26ch] text-[var(--text)] font-display text-[clamp(1.625rem,1.2rem+1vw,2.25rem)] font-semibold leading-[1.22] tracking-[-0.022em]">
+              Computer Science student at Namal University with a growing interest in Machine Learning and intelligent systems.
+            </p>
+
+            <ul className="mt-14 p-0 list-none border-t border-[var(--border)]">
+              {focusItems.map((item) => (
+                <li
+                  key={item.title}
+                  className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-1.5 lg:gap-6 items-baseline py-5 border-b border-[var(--border)]"
+                >
+                  <h3 className="text-[1.0625rem] font-semibold leading-[1.2] tracking-[-0.018em] text-[var(--text)]">
+                    {item.title}
+                  </h3>
+                  <p className="text-[var(--text-2)] text-base leading-[1.5]">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <p className="max-w-[44ch] mt-10 text-[var(--text-2)] text-[1.0625rem] leading-[1.6]">
+              Committed to turning curiosity into impactful solutions by combining strong foundational knowledge with hands-on experience.
+            </p>
           </Reveal>
 
-          <Reveal direction="right" className="md:col-span-3">
-            <div className="space-y-6">
-              <div>
-                <span className="text-lg tracking-[0.12em] uppercase text-[var(--text-secondary)] font-medium">
-                  About me
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-semibold leading-tight mt-3 text-[var(--text-primary)]">
-                  CS Student specializing in{" "}
-                  <span className="text-[var(--orange)]">ML & Intelligent Systems</span>
-                </h2>
-              </div>
-              <p className="text-[var(--text-secondary)] leading-relaxed max-w-xl">
-                Computer Science student at Namal University with a growing
-                interest in Machine Learning and intelligent systems. Looking to
-                deepen my understanding through real-world projects, collaborative
-                environments, and continuous learning. Committed to turning
-                curiosity into impactful solutions by combining strong foundational
-                knowledge with hands-on experience.
-              </p>
-
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--orange)] mb-3">
-                    Education
+          <div>
+            {tickets.map((ticket, index) => (
+              <Reveal key={ticket.heading} delay={index * 0.09}>
+                <div className="p-8 mb-5 border border-dashed border-[var(--border-strong)] rounded-[var(--radius-sm)]">
+                  <h3 className="mb-3.5 text-[1.0625rem] font-semibold leading-[1.2] tracking-[-0.018em] text-[var(--accent)]">
+                    {ticket.heading}
                   </h3>
-                  <div className="space-y-3">
-                    <div className="border-l-2 border-[var(--border)] pl-4">
-                      <p className="text-[var(--text-primary)] font-medium">
-                        BS Computer Science
-                      </p>
-                      <p className="text-sm text-[var(--text-secondary)]">
-                        Namal University, Mianwali &mdash; 2023 -- 2027
-                      </p>
-                    </div>
-                    <div className="border-l-2 border-[var(--border)] pl-4">
-                      <p className="text-[var(--text-primary)] font-medium">
-                        FSc Pre-Engineering
-                      </p>
-                      <p className="text-sm text-[var(--text-secondary)]">
-                        Daanish Higher Secondary School, Hasilpur &mdash; 2021 -- 2023
-                      </p>
-                    </div>
-                  </div>
+                  <ul className="m-0 p-0 list-none">
+                    {ticket.items.map((item, itemIdx) => (
+                      <li
+                        key={item.title}
+                        className={
+                          itemIdx > 0
+                            ? "mt-[18px] pt-[18px] border-t border-[var(--border)]"
+                            : ""
+                        }
+                      >
+                        <strong className="block font-medium text-[var(--text)]">
+                          {item.title}
+                        </strong>
+                        <span className="block text-[var(--text-2)] text-[0.9375rem]">
+                          {item.place}
+                        </span>
+                        <time className="block mt-1 text-[var(--text-2)] text-sm tabular-nums">
+                          {item.period}
+                        </time>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--orange)] mb-3">
-                    Experience
-                  </h3>
-                  <div className="space-y-3">
-                    <div className="border-l-2 border-[var(--border)] pl-4">
-                      <p className="text-[var(--text-primary)] font-medium">
-                        Systems and Code Lead
-                      </p>
-                      <p className="text-sm text-[var(--text-secondary)]">
-                        Open Source Society, Namal &mdash; Aug 2025 -- Present
-                      </p>
-                    </div>
-                    <div className="border-l-2 border-[var(--border)] pl-4">
-                      <p className="text-[var(--text-primary)] font-medium">
-                        Developer
-                      </p>
-                      <p className="text-sm text-[var(--text-secondary)]">
-                        AWS Cloud Club Namal &mdash; Dec 2026 -- Present
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <a
-                href="#works"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--orange)] transition-colors group mt-4"
-              >
-                View my projects
-                <span className="group-hover:translate-x-1 transition-transform">
-                  &rarr;
-                </span>
-              </a>
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

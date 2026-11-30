@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import ThemeProvider from "@/providers/ThemeProvider";
 import ScrollToTop from "@/components/ScrollToTop";
+import ScrollProgress from "@/components/ScrollProgress";
 import LenisProvider from "@/components/LenisProvider";
 import "./globals.css";
 
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e05a2b",
+  themeColor: "#b4481d",
   width: "device-width",
   initialScale: 1,
 };
@@ -74,6 +75,7 @@ export default function RootLayout({
       <body className="font-body antialiased min-h-screen">
         <ThemeProvider>
           <LenisProvider>
+            <ScrollProgress />
             {children}
             <ScrollToTop />
           </LenisProvider>

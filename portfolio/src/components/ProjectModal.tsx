@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect } from "react";
+import { useLenis } from "./LenisProvider";
 
 interface ProjectData {
   title: string;
@@ -19,18 +20,22 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const lenis = useLenis();
+
   useEffect(() => {
     if (!project) return;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKey);
     return () => {
       document.body.style.overflow = "";
+      lenis?.start();
       window.removeEventListener("keydown", handleKey);
     };
-  }, [project, onClose]);
+  }, [project, onClose, lenis]);
 
   return (
     <AnimatePresence>
@@ -46,14 +51,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           />
 
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0, scale: 0.92, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 30 }}
             transition={{ duration: 0.35, ease: [0.25, 0.4, 0.25, 1] }}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[var(--bg-secondary)] border border-[var(--border)] rounded-2xl shadow-2xl"
+            className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto overflow-x-hidden overscroll-contain bg-[var(--bg-secondary)] border border-[var(--border)] rounded-2xl shadow-2xl"
           >
-            <div className="h-1.5 bg-[var(--orange)]" />
-
             <button
               onClick={onClose}
               className="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 transition-colors text-white z-10"
